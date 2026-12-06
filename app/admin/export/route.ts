@@ -13,11 +13,12 @@ export async function GET(request: Request) {
   const query = Object.fromEntries(new URL(request.url).searchParams)
   const data = await report(admin, query)
   const totals = summarize(data)
+  const eventsById = new Map(data.events.map(event => [event.id, event]))
   const rows = query.view === 'hourly'
     ? [
       ['Event ID', 'Event date (WAT)', 'Event name', 'Location', 'Check-in date (WAT)', 'Hour (WAT)', 'Recorded check-ins', 'Duplicate attempts'],
       ...data.activity.flatMap(row => {
-        const event = data.events.find(e => e.id === row.event_id)
+        const event = eventsById.get(row.event_id)
         return event ? [[event.id, event.event_date, event.name, event.location, row.checkin_date, String(row.hour).padStart(2, '0') + ':00', row.recorded, row.duplicates]] : []
       }),
     ]

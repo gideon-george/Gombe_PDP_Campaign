@@ -41,6 +41,9 @@ export default async function Admin({ searchParams }: { searchParams: Promise<Re
 
   const data = await report(admin, query)
   const totals = summarize(data)
+  const formatDays = (values: typeof totals.eventDates) => values.map(row => ({
+    ...row, label: dateLabel(row.label, { day: 'numeric', month: 'short', year: 'numeric' }),
+  }))
   const range = filters(query)
   const exportQuery = new URLSearchParams()
   if (range.from_date) exportQuery.set('from', range.from_date)
@@ -72,8 +75,9 @@ export default async function Admin({ searchParams }: { searchParams: Promise<Re
       {qrDestination() && <a className="button secondary" href="/qr"><QrCode size={16} /> Print materials</a>}
     </div>
     <div className="charts">
-      <Chart title="Check-ins by event date (WAT)" values={totals.days.map(row => ({ ...row, label: dateLabel(row.label, { day: 'numeric', month: 'short', year: 'numeric' }) }))} />
+      <Chart title="Check-ins by event date (WAT)" values={formatDays(totals.eventDates)} />
       <Chart title="Check-ins by location" values={totals.locations} />
+      <Chart title="Daily check-in activity (WAT)" values={formatDays(totals.activityDates)} />
       <Chart title="Check-ins by hour (WAT)" values={data.events.length ? totals.hours : []} />
     </div>
 

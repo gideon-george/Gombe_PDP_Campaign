@@ -94,7 +94,7 @@ input:not([type=checkbox]), select { min-width: 0; width: 100%; min-height: 44px
 .stat strong { font-size: 1.8rem; line-height: 1.1; }
 .stat span { color: var(--muted); font-size: .84rem; }
 .report-links { display: flex; gap: 8px; flex-wrap: wrap; margin-block: 15px; }
-.charts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.charts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .chart h2 { font-size: 1.2rem; }
 .chart p { font-size: .84rem; margin-top: 6px; }
 .chart-bars { display: grid; max-height: 320px; overflow-y: auto; margin-top: 10px; }

@@ -14,16 +14,16 @@ test('six seeded events render on a narrow phone without horizontal overflow', a
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320)
 })
 
-test('staff dashboard and aggregate exports require authentication', async ({ page, request }) => {
+test('staff dashboard and aggregate exports require authentication', async ({ page }) => {
   await page.goto('/admin')
   await expect(page.getByRole('heading', { name: 'Staff sign-in' })).toBeVisible()
   await expect(page.getByRole('heading', { name: 'Event overview' })).toHaveCount(0)
-  expect((await request.get('/admin/export')).status()).toBe(403)
+  expect((await page.goto('/admin/export'))?.status()).toBe(403)
 })
 
-test('final QR downloads stay disabled until release', async ({ request }) => {
+test('final QR downloads stay disabled until release', async ({ page }) => {
   test.skip(process.env.TEST_QR_RELEASED === '1', 'Production QR is released.')
-  for (const format of ['png', 'svg', 'pdf']) expect((await request.get('/qr/' + format)).status()).toBe(404)
+  for (const format of ['png', 'svg', 'pdf']) expect((await page.goto('/qr/' + format))?.status()).toBe(404)
 })
 
 test('admins can add and edit a staging event, verify totals and export them', async ({ page, request }) => {
