@@ -23,7 +23,6 @@ h3 { font-size: 1.05rem; font-weight: 750; }
 .site-header { background: #fff; border-bottom: 1px solid var(--edge); }
 .header-content, .footer-content { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 15px; }
 .brand { display: inline-flex; gap: 11px; align-items: center; font-weight: 800; font-size: 1.25rem; line-height: 1; letter-spacing: -.035em; }
-.brand-light { color: var(--green); font-weight: 600; }
 .brand small { display: block; font-size: .58rem; margin-top: 6px; letter-spacing: .12em; color: var(--muted); }
 .brand-mark { display: inline-grid; place-items: center; width: 42px; height: 42px; border-radius: 12px; background: var(--green); color: #fff; flex: 0 0 auto; }
 .staff-link, .timezone { display: inline-flex; gap: 7px; align-items: center; font-size: .85rem; font-weight: 680; border: 1px solid var(--edge); border-radius: 9px; min-height: 42px; padding: 8px 13px; background: #fff; white-space: nowrap; }
@@ -33,7 +32,7 @@ h3 { font-size: 1.05rem; font-weight: 750; }
 .hero::after { content: ""; position: absolute; z-index: -1; width: 680px; aspect-ratio: 1; right: -320px; top: -325px; border-radius: 50%; background: repeating-radial-gradient(transparent 0 28px, #bde5b922 29px 30px, transparent 31px 46px); pointer-events: none; }
 .eyebrow { display: inline-flex; align-items: center; gap: 6px; font-weight: 750; letter-spacing: .115em; font-size: .67rem; }
 .hero-label { color: #dff0d6; }
-.hero h1 { font-size: clamp(2.6rem, 6.4vw, 5rem); letter-spacing: -.068em; line-height: .98; margin: 20px 0 17px; font-weight: 800; }
+.hero h1 { font-size: clamp(2.25rem, 5.3vw, 4.4rem); letter-spacing: -.068em; line-height: .98; margin: 20px 0 17px; font-weight: 800; }
 .hero h1 em { color: #d4edbb; font-style: normal; }
 .hero p { color: #e4eee6; max-width: 420px; }
 .button { min-height: 44px; max-width: 100%; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 16px; border-radius: 9px; border: 1px solid transparent; font-size: .9rem; font-weight: 750; }

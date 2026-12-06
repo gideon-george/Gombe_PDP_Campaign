@@ -21,7 +21,7 @@ export default async function Home() {
     <section className="hero">
       <div className="hero-inner">
         <span className="eyebrow hero-label"><MapPin size={15} /> GOMBE STATE, NIGERIA</span>
-        <h1>Community<br /><em>event check-in</em></h1>
+        <h1>Gombe State<br /><em>PDP Campaign Check-in</em></h1>
         <p>Find your event and check in anonymously on the day. No account or personal details are required.</p>
         <a className="button hero-button" href={active.length ? '#check-in' : '#schedule'}><CalendarDays size={17} /> {active.length ? 'Go to check-in' : 'View event schedule'}</a>
       </div>

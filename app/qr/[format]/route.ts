@@ -1,5 +1,6 @@
 import QRCode from 'qrcode'
 import PDFDocument from 'pdfkit'
+import { siteName } from '../../../lib/events'
 import { qrDestination } from '../../../lib/qr'
 
 const errorCorrectionLevel = 'Q' as const
@@ -13,7 +14,7 @@ async function pdf(destination: string) {
     document.on('error', reject)
   })
   const qr = QRCode.create(destination, { errorCorrectionLevel }).modules
-  document.font('Helvetica-Bold').fontSize(30).text('Gombe Event Check-in', 50, 120, { align: 'center' })
+  document.font('Helvetica-Bold').fontSize(25).text(siteName, 50, 120, { align: 'center' })
   const scale = 7
   const start = (document.page.width - qr.size * scale) / 2
   for (let y = 0; y < qr.size; y++) {

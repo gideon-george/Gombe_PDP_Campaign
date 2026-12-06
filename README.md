@@ -1,4 +1,4 @@
-# Gombe Event Check-in
+# Gombe State PDP Campaign Check-in
 
 Mobile-first event schedules, voluntary anonymous check-in, and aggregate staff reporting for Gombe State. Event dates, check-in availability, and report buckets use Africa/Lagos.
 

@@ -4,7 +4,7 @@ test('six seeded events render on a narrow phone without horizontal overflow', a
   await page.setViewportSize({ width: 320, height: 740 })
   const res = await page.goto('/')
   expect(res?.ok()).toBe(true)
-  await expect(page.getByRole('heading', { name: 'Community event check-in' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Gombe State PDP Campaign Check-in' })).toBeVisible()
   const rows = page.locator('#schedule li')
   const initial = ['Kaltungo East', 'Billiri West', 'Yamaltu West', 'Yamaltu West', 'Akko Central', 'Billiri East']
   const dates = ['07', '11', '12', '14', '15', '16']

@@ -1,3 +1,4 @@
+export const siteName = 'Gombe State PDP Campaign Check-in'
 export const timezone = 'Africa/Lagos'
 export type Event = {
   id: string
