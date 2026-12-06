@@ -4,7 +4,7 @@ Mobile-first event schedules, voluntary anonymous check-in, and aggregate staff 
 
 ## Local development
 
-Use Node.js 22 or newer, npm, and Docker for the local Supabase stack.
+Use Node.js 24 LTS, npm, and Docker for the local Supabase stack.
 
 ```sh
 npm ci
